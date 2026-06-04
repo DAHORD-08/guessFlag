@@ -1,0 +1,192 @@
+:root {
+    --bg-color: #030303;
+    --text-color: #ffffff;
+    --color-red: #ff3333;
+    --color-green: #33cc33;
+    --color-blue: #3333ff;
+    --font-main: 'Courier New', Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#app {
+    width: 100%;
+    max-width: 850px;
+    padding: 30px;
+}
+
+.animate-pulse {
+    animation: layoutFadeIn 0.6s ease-in-out infinite alternate;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: layoutFadeIn 0.25s steps(4) forwards;
+}
+
+h1.glitch-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 3px 0 var(--color-red), -3px 0 var(--color-blue);
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+    border-bottom: 2px dashed var(--text-color);
+    padding-bottom: 5px;
+}
+
+.subtitle { color: #555; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 40px;}
+
+.menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.btn {
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.15s ease;
+}
+
+.btn:hover { transform: scale(1.01); }
+.btn-red { border-color: var(--color-red); color: var(--color-red); }
+.btn-red:hover { background: var(--color-red); color: var(--bg-color); }
+.btn-green { border-color: var(--color-green); color: var(--color-green); }
+.btn-green:hover { background: var(--color-green); color: var(--bg-color); }
+.btn-blue { border-color: var(--color-blue); color: var(--color-blue); }
+.btn-blue:hover { background: var(--color-blue); color: var(--bg-color); }
+.btn-text { border: none; color: #666; text-decoration: underline; }
+
+/* Configuration Styles */
+.config-section {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+.config-section h3 { font-size: 1rem; color: #888; margin-bottom: 10px; }
+.row-options, .row-values { display: flex; gap: 10px; margin-bottom: 12px; }
+.btn-tab {
+    flex: 1; padding: 12px; background: transparent; border: 1px solid #444; color: #444; font-weight: bold; cursor: pointer;
+}
+.active-timer { border-color: var(--color-red); color: var(--color-red); }
+.active-questions { border-color: var(--color-blue); color: var(--color-blue); }
+.btn-value {
+    padding: 10px 15px; background: transparent; border: 1px solid #333; color: #777; cursor: pointer;
+}
+.btn-value.selected { border-color: #fff; color: #fff; background: #111; }
+
+.grid-difficulty { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-green-active { background: var(--color-green); color: var(--bg-color); border-color: var(--color-green); }
+.btn-blue-active { background: var(--color-blue); color: var(--bg-color); border-color: var(--color-blue); }
+.btn-red-active { background: var(--color-red); color: var(--bg-color); border-color: var(--color-red); }
+.btn-white-active { background: #fff; color: var(--bg-color); border-color: #fff; }
+
+/* Game CSS */
+.timer-bar { height: 4px; width: 100%; transition: width 0.1s linear, background-color 0.2s ease; }
+.game-stats { display: flex; justify-content: space-between; margin-top: 12px; font-weight: bold; font-size: 0.9rem;}
+/* --- Modifié : Conteneur du drapeau --- */
+.flag-container {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 160px; /* Hauteur fixe pour éviter les sauts de mise en page */
+}
+
+/* --- Nouveau : Style de l'image SVG --- */
+.flag-image {
+    max-height: 100%;
+    max-width: 280px;
+    height: auto;
+    object-fit: contain;
+    border: 2px solid #fff; /* Bordure blanche minimale pour isoler les drapeaux à fond blanc */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+.options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; width: 100%; }
+input[type="text"] { background: transparent; border: 2px solid #fff; color: #fff; padding: 15px; font-size: 1.2rem; text-align: center; width: 100%; outline: none; }
+.join-container { display: flex; gap: 10px; }
+
+/* Scoreboard Panel (Kahoot Style) */
+.scoreboard-container { width: 100%; max-width: 500px; margin-top: 20px; }
+.scoreboard-row {
+    display: flex; justify-content: space-between; padding: 14px; border: 1px solid #222; margin-bottom: 10px;
+    font-size: 1.1rem; transform: translateX(-20px); opacity: 0; animation: slideIn 0.3s cubic-bezier(0.1, 1, 0.1, 1) forwards;
+}
+.scoreboard-row.leader { border-color: var(--color-green); color: var(--color-green); background: #001a00; }
+.rank { font-weight: bold; width: 40px; }
+.name { flex-grow: 1; text-align: left; }
+
+@keyframes layoutFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { to { transform: translateX(0); opacity: 1; } }
+.text-red { color: var(--color-red); }
+
+.lobby-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 750px;
+    margin-top: 20px;
+}
+@media (max-width: 600px) { .lobby-grid { grid-template-columns: 1fr; } }
+
+.lobby-connection-panel {
+    background: #090909;
+    border: 1px dashed #333;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.code-display {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--color-blue);
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+.qrcode-container {
+    background: #fff;
+    padding: 10px;
+    margin-top: 10px;
+    border: 2px solid var(--text-color);
+}
+.players-panel {
+    background: #090909;
+    border: 1px solid #222;
+    padding: 20px;
+    text-align: left;
+}
+.players-panel h3 { font-size: 1rem; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 10px;}
+.text-green { color: var(--color-green) !important; }
+.label { font-size: 0.8rem; color: #666; font-weight: bold; text-transform: uppercase;}
